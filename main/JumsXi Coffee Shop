@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JumsXi Coffee Shop</title>
+    
+    <!-- Загрузка Tailwind CSS с CDN для стилизации -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Загрузка пользовательских шрифтов -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Karma:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Определение переменных для цветовой палитры */
+        :root {
+            --color-dark-green: #212D29;
+            --color-medium-brown: #75655B;
+            --color-light-brown: #A09085;
+            --color-accent-green: #515B3D; /* Более светлый акцентный зеленый */
+        }
+        /* Стиль для логотипа */
+        .kaushan-script { font-family: 'Kaushan Script', cursive; }
+        /* Стиль для навигации */
+        .karma { font-family: 'Karma', sans-serif; }
+        .hero-title { line-height: 1.1; }
+
+        /* СКРЫТИЕ СКРОЛЛБАРА для карусели, сохраняя функциональность прокрутки */
+        #product-list::-webkit-scrollbar {
+            display: none;
+        }
+        #product-list {
+            -ms-overflow-style: none; /* Для IE и Edge */
+            scrollbar-width: none; /* Для Firefox */
+        }
+    </style>
+    
+    <script>
+        // Конфигурация Tailwind CSS, включая пользовательские цвета и тени
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-green': 'var(--color-dark-green)',
+                        'medium-brown': 'var(--color-medium-brown)',
+                        'light-brown': 'var(--color-light-brown)',
+                        'accent-green': 'var(--color-accent-green)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        // Пользовательская тень для эффекта мягкого белого свечения при наведении
+                        'white-glow': '0 0 10px rgba(255, 255, 255, 0.7), 0 0 20px rgba(255, 255, 255, 0.3)',
+                    }
+                }
+            }
+        }
+        
+        /**
+         * Функция JavaScript для плавной прокрутки карусели продуктов.
+         * Вызывается при нажатии кнопок со стрелками.
+         * @param {number} direction - -1 для прокрутки влево, 1 для прокрутки вправо.
+         */
+        function scrollCarousel(direction) {
+            const list = document.getElementById('product-list');
+            if (list) {
+                // Определяем расстояние прокрутки (больше для больших экранов, меньше для мобильных)
+                const scrollDistance = window.innerWidth > 768 ? 500 : 300; 
+                
+                list.scrollBy({
+                    left: direction * scrollDistance,
+                    behavior: 'smooth' // Обеспечивает плавную анимацию
+                });
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-100 font-sans text-white">
+
+    <!-- КОНТЕЙНЕР ЗАГОЛОВКА И ГЛАВНОЙ СЕКЦИИ -->
+    <div class="relative min-h-screen rounded-b-2xl overflow-hidden shadow-2xl">
+        <!-- Фоновое изображение / Оверлей -->
+        <div class="absolute inset-0 bg-cover bg-center" 
+             style="background-image: url('https://placehold.co/1512x982/101815/ffffff?text=Earthy+Green+Background');">
+            <!-- Полупрозрачный темный оверлей для лучшего контраста текста -->
+            <div class="absolute inset-0 bg-dark-green bg-opacity-80"></div>
+        </div>
+
+        <!-- ЗАГОЛОВОК -->
+        <header class="relative p-6 md:p-12 flex flex-col md:flex-row justify-between items-center z-20">
+            <div class="kaushan-script text-4xl md:text-5xl font-normal tracking-wide">jumsXi</div>
+            <nav class="nav mt-4 md:mt-0 flex space-x-4 md:space-x-12 karma text-xl md:text-2xl font-light">
+                
+                <!-- ССЫЛКИ НАВИГАЦИИ - ЭФФЕКТ СВЕЧЕНИЯ (white-glow) -->
+                <a href="#" class="text-white font-bold transition hover:text-white hover:shadow-white-glow hover:rounded-sm">home</a>
+                <a href="#" class="text-white transition hover:text-white hover:shadow-white-glow hover:rounded-sm">about us</a>
+                <a href="#" class="text-white transition hover:text-white hover:shadow-white-glow hover:rounded-sm">shop</a>
+                <a href="#" class="text-white transition hover:text-white hover:shadow-white-glow hover:rounded-sm">contact</a>
+            </nav>
+        </header>
+
+        <!-- ГЛАВНАЯ СЕКЦИЯ (HERO) -->
+        <section class="hero relative flex flex-col-reverse lg:flex-row items-center lg:items-start p-6 pt-12 md:p-20 z-10">
+            
+            <!-- Левая часть (Изображение и кнопка) -->
+            <div class="hero-left w-full lg:w-1/3 flex flex-col items-center lg:items-start lg:mt-16">
+                <img src="https://placehold.co/200x300/1C2522/D9D9D9?text=Coffee+Cup" 
+                     class="w-48 h-72 object-cover rounded-xl shadow-lg" alt="Coffee cup with steam">
+                
+                <!-- КНОПКА "BUY NOW" - Эффект тени при наведении -->
+                <button class="buy-btn mt-10 px-8 py-3 rounded-full text-xl font-semibold 
+                               bg-white bg-opacity-20 text-white border-2 border-white 
+                               shadow-xl hover:shadow-2xl hover:bg-opacity-30 transition duration-300">
+                    Buy now
+                </button>
+            </div>
+
+            <!-- Правая часть (Текст) -->
+            <div class="hero-right w-full lg:w-2/3 mt-10 lg:mt-0 text-center lg:text-left">
+                <h1 class="hero-title text-6xl md:text-8xl font-bold tracking-tight mb-8">
+                    Cozy up<br>
+                    with our<br>
+                    signature flavors —<br>
+                    comfort in every<br>
+                    bite and sip
+                </h1>
+                <p class="hero-small text-xl md:text-2xl font-light opacity-80 max-w-xl mx-auto lg:mx-0">
+                    We’ll help you choose coffee beans to suit your taste and our 
+                    branded mugs, which will make spending time even more enjoyable!
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- СЕКЦИЯ "FRESHLY ROASTED" -->
+    <section class="fresh bg-medium-brown p-8 md:p-20 flex flex-col lg:flex-row items-center justify-center gap-12 text-white">
+        
+        <!-- Изображение -->
+        <div class="w-full lg:w-1/2 flex justify-center">
+            <img src="https://placehold.co/400x500/5A4C40/FFFFFF?text=Man+Holding+Coffee+Bag" 
+                 class="w-full max-w-md object-cover rounded-lg shadow-xl" alt="Person holding coffee product">
+        </div>
+
+        <!-- Текстовое содержимое -->
+        <div class="fresh-text w-full lg:w-1/2 text-center lg:text-left">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 text-accent-green">best freshly roasted bean coffee</h2>
+            <p class="text-lg md:text-xl font-light mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                offers the most affordable and delicious coffee beans! <br class="hidden md:inline">
+                Here you can find coffee bags for instant coffee and creative, 
+                beautiful mugs for a pleasant time with your favorite drink.
+            </p>
+            <button class="read-btn px-8 py-3 rounded-full text-lg font-semibold 
+                           bg-white text-medium-brown border-2 border-transparent 
+                           hover:bg-gray-100 transition shadow-md">
+                read more
+            </button>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ ПРОДУКТОВ (КАРУСЕЛЬ С УПРАВЛЕНИЕМ) -->
+    <section class="products bg-dark-green py-16 md:py-24">
+        
+        <div class="max-w-7xl mx-auto px-6 md:px-20">
+            <!-- Элементы управления и Заголовок -->
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-white">Our Signature Blends</h2>
+                <div class="flex space-x-4">
+                    <!-- Кнопка Влево (Previous) -->
+                    <button onclick="scrollCarousel(-1)" title="Previous" 
+                            class="p-3 rounded-full bg-light-brown hover:bg-light-brown/80 transition text-dark-green shadow-lg focus:outline-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left">
+                            <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+                        </svg>
+                    </button>
+                    <!-- Кнопка Вправо (Next) -->
+                    <button onclick="scrollCarousel(1)" title="Next"
+                            class="p-3 rounded-full bg-light-brown hover:bg-light-brown/80 transition text-dark-green shadow-lg focus:outline-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right">
+                            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Контейнер со списком продуктов (прокручиваемый элемент) -->
+            <div id="product-list" class="flex space-x-6 md:space-x-12 overflow-x-auto snap-x snap-mandatory pb-4 scroll-smooth">
+                
+                <!-- Продукт 1 -->
+                <div class="product flex-shrink-0 w-64 snap-center bg-dark-green rounded-lg text-center p-4 shadow-lg hover:shadow-xl transition">
+                    <img src="https://placehold.co/200x250/33423B/FFFFFF?text=Liberica" alt="Coffee bag" class="mx-auto mb-4 object-contain">
+                    <p class="text-sm opacity-80 mb-2">Large pack of coffee beans. Liberica</p>
+                    <h3 class="text-2xl font-bold mb-4 text-light-brown">$15.00</h3>
+                    <button class="w-full py-2 rounded-full text-dark-green font-semibold 
+                                   bg-light-brown hover:bg-light-brown/80 transition">
+                        Add to cart
+                    </button>
+                </div>
+
+                <!-- Продукт 2 (Arabica - выделен) -->
+                <div class="product flex-shrink-0 w-64 snap-center bg-dark-green rounded-lg text-center p-4 shadow-2xl ring-4 ring-light-brown transition">
+                    <img src="https://placehold.co/200x250/33423B/FFFFFF?text=Arabica" alt="Coffee bag" class="mx-auto mb-4 object-contain">
+                    <p class="text-sm opacity-80 mb-2">Large pack of coffee beans. Arabica</p>
+                    <h3 class="text-2xl font-bold mb-4 text-light-brown">$15.00</h3>
+                    <button class="w-full py-2 rounded-full text-dark-green font-semibold 
+                                   bg-light-brown hover:bg-light-brown/80 transition">
+                        Add to cart
+                    </button>
+                </div>
+
+                <!-- Продукт 3 -->
+                <div class="product flex-shrink-0 w-64 snap-center bg-dark-green rounded-lg text-center p-4 shadow-lg hover:shadow-xl transition">
+                    <img src="https://placehold.co/200x250/33423B/FFFFFF?text=Robusta" alt="Coffee bag" class="mx-auto mb-4 object-contain">
+                    <p class="text-sm opacity-80 mb-2">Large pack of coffee beans. Robusta</p>
+                    <h3 class="text-2xl font-bold mb-4 text-light-brown">$15.00</h3>
+                    <button class="w-full py-2 rounded-full text-dark-green font-semibold 
+                                   bg-light-brown hover:bg-light-brown/80 transition">
+                        Add to cart
+                    </button>
+                </div>
+                
+                <!-- Продукт 4 -->
+                <div class="product flex-shrink-0 w-64 snap-center bg-dark-green rounded-lg text-center p-4 shadow-lg hover:shadow-xl transition">
+                    <img src="https://placehold.co/200x250/33423B/FFFFFF?text=Espresso" alt="Coffee bag" class="mx-auto mb-4 object-contain">
+                    <p class="text-sm opacity-80 mb-2">Small pack of espresso beans</p>
+                    <h3 class="text-2xl font-bold mb-4 text-light-brown">$9.00</h3>
+                    <button class="w-full py-2 rounded-full text-dark-green font-semibold 
+                                   bg-light-brown hover:bg-light-brown/80 transition">
+                        Add to cart
+                    </button>
+                </div>
+                
+            </div>
+            
+            <p class="text-center mt-6 text-sm text-gray-400">Use the arrows above to browse the selection</p>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ ОТЗЫВОВ (ФОРМА) -->
+    <section class="feedback bg-medium-brown p-8 md:p-20 flex flex-col lg:flex-row items-center justify-center gap-12 text-white">
+        
+        <!-- Левая часть (Изображение) -->
+        <div class="feedback-left w-full lg:w-1/2 flex justify-center">
+            <img src="https://placehold.co/400x400/5A4C40/FFFFFF?text=Espresso+Mug" 
+                 class="w-full max-w-sm object-cover rounded-lg shadow-xl" alt="Coffee cup with beans">
+        </div>
+
+        <!-- Правая часть (Форма) -->
+        <div class="feedback-right w-full lg:w-1/2 text-center lg:text-left">
+            <h2 class="text-4xl md:text-5xl font-bold mb-8">write your impression!</h2>
+
+            <form class="space-y-4 max-w-lg mx-auto lg:mx-0">
+                
+                <label for="name" class="block text-lg font-medium">Name</label>
+                <input type="text" id="name" class="w-full p-3 rounded-lg bg-light-brown placeholder-gray-800 text-gray-800 focus:ring-accent-green focus:border-accent-green border-none">
+
+                <label for="email" class="block text-lg font-medium pt-4">E-mail or phone number</label>
+                <input type="text" id="email" class="w-full p-3 rounded-lg bg-light-brown placeholder-gray-800 text-gray-800 focus:ring-accent-green focus:border-accent-green border-none">
+
+                <label for="review" class="block text-lg font-medium pt-4">Your review</label>
+                <textarea id="review" rows="6" class="w-full p-3 rounded-lg bg-light-brown placeholder-gray-800 text-gray-800 focus:ring-accent-green focus:border-accent-green border-none resize-none"></textarea>
+
+                <button type="submit" class="w-full py-3 mt-6 rounded-full text-xl font-semibold 
+                                            bg-dark-green text-white hover:bg-dark-green/90 transition shadow-lg">
+                    Send
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ (Подвал) -->
+    <section class="contacts bg-dark-green p-8 md:p-16 flex flex-col md:flex-row justify-around items-start text-white text-center md:text-left">
+        
+        <!-- Контакты 1 -->
+        <div class="mb-8 md:mb-0">
+            <h3 class="text-2xl font-bold mb-2">Contacts</h3>
+            <p class="text-lg opacity-80">JumsXi.Shop@gmail.com</p>
+            <p class="text-lg opacity-80">0(93) *** ** 54</p>
+        </div>
+
+        <!-- Соцсети / Логотип -->
+        <div class="socials mb-8 md:mb-0">
+            <h3 class="kaushan-script text-4xl font-normal mb-2">jumsXi</h3>
+            <div class="flex justify-center md:justify-start space-x-4 mt-2">
+                <span class="text-lg opacity-80">instagram /</span>
+                <span class="text-lg opacity-80">facebook</span>
+            </div>
+        </div>
+
+        <!-- Контакты 2 (Повторение для симметрии) -->
+        <div>
+            <h3 class="text-2xl font-bold mb-2">Contacts</h3>
+            <p class="text-lg opacity-80">JumsXi.Shop@gmail.com</p>
+            <p class="text-lg opacity-80">0(93) *** ** 54</p>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ ОТЗЫВОВ -->
+    <section class="reviews bg-medium-brown py-16 px-8 md:px-20 text-white">
+        <h2 class="text-4xl md:text-5xl font-bold mb-10 text-center">Reviews:</h2>
+
+        <div class="review-boxes flex flex-col md:flex-row justify-center gap-8">
+            
+            <!-- Отзыв 1 -->
+            <div class="review w-full md:w-1/3 bg-light-brown/30 backdrop-blur-sm p-6 rounded-xl shadow-lg border border-light-brown/50">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/50x50/333/FFFFFF?text=K" class="rounded-full mr-4" alt="Reviewer 1">
+                    <div>
+                        <!-- Звезды -->
+                        <div class="text-xl text-yellow-300">★★★★★</div>
+                        <span class="block text-sm font-semibold mt-1 text-accent-green">@kristi5</span>
+                    </div>
+                </div>
+                <p class="text-sm leading-relaxed">
+                    Convenient, it would be convenient for a person who visited the site for the first time. But, there is a small nuance: against the background of leaves, at times it is uncomfortable to look at the small white font. And so great.
+                </p>
+            </div>
+
+            <!-- Отзыв 2 -->
+            <div class="review w-full md:w-1/3 bg-light-brown/30 backdrop-blur-sm p-6 rounded-xl shadow-lg border border-light-brown/50">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/50x50/333/FFFFFF?text=O" class="rounded-full mr-4" alt="Reviewer 2">
+                    <div>
+                        <!-- Звезды -->
+                        <div class="text-xl text-yellow-300">★★★★★</div>
+                        <span class="block text-sm font-semibold mt-1 text-accent-green">@odriMelt</span>
+                    </div>
+                </div>
+                <p class="text-sm leading-relaxed">
+                    All work is done professionally! I really like it! I put 5 stars
+                </p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
